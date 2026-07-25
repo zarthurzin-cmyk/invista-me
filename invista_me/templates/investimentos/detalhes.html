@@ -1,0 +1,26 @@
+{% extends 'investimentos/base.html' %}
+{% block conteudo %}
+
+<h1 style = 'text-align: center;'>Detalhes do Investimento</h1>
+<div class = 'container'>
+
+    <table class = 'table table-hover table-bordered'>
+        <tr>
+            <th>id</th>
+            <th>investimento</th>
+            <th>valor</th>
+            <th>pago</th>
+            <th>data</th>
+        </tr>
+        <tr>
+            <td>{{dados.id}}</td>
+            <td>{{dados.investimento}}</td>
+            <td>{{dados.valor}}</td>
+            <td>{{dados.pago}}</td>
+            <td>{{dados.data}}</td>
+        </tr>
+    
+    
+    </table>
+</div>
+{% endblock %}

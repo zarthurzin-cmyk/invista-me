@@ -1,0 +1,27 @@
+{% extends 'investimentos/base.html' %}
+{% block conteudo %}
+
+<h1 style = 'text-align: center;'>Lista de Investimentos</h1>
+<div class = 'container'>
+    <button class = 'btn btn-success' style = 'margin-bottom: 10px;'><a style = 'color:white;' href="{% url 'novo_investimento' %}">Novo Investimento</a></button>
+    <table class = 'table table striped table-bordered'>
+        <tr>
+            <th>id</th>
+            <th>investimento</th>
+            <th>valor</th>
+        </tr>
+        {% for dado in dados %}
+        <tr>
+            <td>{{dado.id}}</td>
+            <td>{{dado.investimento}}</td>
+            <td>{{dado.valor}}</td>
+            <td><a style = 'color:white;' href="{% url 'detalhes' dado.id %}"><button class = 'btn btn-info'>Detalhes</button></a></td>
+            <td><a style = 'color:white;' href="{% url 'editar' dado.id %}"><button class = 'btn btn-warning'>Editar</button></a></td>
+            <td><a style = 'color:white;' href="{% url 'excluir' dado.id %}"><button class = 'btn btn-danger'>Excluir</button></a></td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% endblock %}
+

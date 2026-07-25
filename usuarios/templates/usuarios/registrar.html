@@ -1,0 +1,12 @@
+{% extends 'investimentos/base.html' %}
+{% load crispy_forms_tags%}
+{% block conteudo %}
+<div class = 'container'>
+    <form method = 'POST'>
+        {% csrf_token %}
+        {{ formulario | crispy }}
+        <button type = "submit" class = 'btn btn-success'> Criar Conta </button>
+        <a href="{% url 'login' %}"> Possui conta? Entre Aqui</a>
+    </form>
+</div>
+{% endblock %}
